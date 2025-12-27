@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #004d40, #00796b); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #004d40; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #004d40; }
+        #submit-btn { width: 100%; padding: 15px; background: #004d40; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #004d40; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #e0f2f1; border-radius: 5px; font-size: 0.95rem; color: #004d40; border: 1px dashed #00796b; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #004d40; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 5</h1>
+        <p>Active Voice & Passive Voice (కర్తరి - కర్మణి వాక్యాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Score Card</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. 'Ravi writes a letter.' Change to Passive Voice:", options: ["A letter is written by Ravi.", "A letter was written by Ravi.", "A letter is writing by Ravi.", "A letter written by Ravi."], correct: 0, exp: "Simple Present (V1) changes to 'is/am/are + V3'. | Simple Present వాక్యం Passive లోకి మారినప్పుడు 'is/am/are + V3' వస్తుంది." },
+        { q: "2. 'She sang a song.' Change to Passive Voice:", options: ["A song is sung by her.", "A song was sung by her.", "A song sung by her.", "A song were sung by her."], correct: 1, exp: "Simple Past (V2) changes to 'was/were + V3'. | Simple Past వాక్యం Passive లో 'was/were + V3' గా మారుతుంది." },
+        { q: "3. 'They are playing cricket.' Change to Passive Voice:", options: ["Cricket is played by them.", "Cricket is being played by them.", "Cricket was being played by them.", "Cricket has been played by them."], correct: 1, exp: "Continuous Tenses add 'being' in Passive voice. | Continuous టెన్స్ వచ్చినప్పుడు Passive లో 'being' చేర్చాలి." },
+        { q: "4. 'I have finished the work.' Change to Passive Voice:", options: ["The work is finished by me.", "The work has been finished by me.", "The work had been finished by me.", "The work was finished by me."], correct: 1, exp: "Perfect Tenses add 'been' in Passive voice. | Perfect టెన్స్ (have/has) వచ్చినప్పుడు 'been' చేర్చాలి." },
+        { q: "5. 'He will buy a car.' Change to Passive Voice:", options: ["A car will bought by him.", "A car will be bought by him.", "A car would be bought by him.", "A car is bought by him."], correct: 1, exp: "Future Tense (will/shall) changes to 'will/shall + be + V3'. | Future టెన్స్ లో 'be' చేర్చి V3 వ్రాయాలి." },
+        { q: "6. 'Open the door.' (Imperative) Change to Passive Voice:", options: ["The door is opened.", "Let the door be opened.", "The door let be opened.", "You open the door."], correct: 1, exp: "Command sentences start with 'Let + object + be + V3'. | ఆజ్ఞాపక వాక్యాలు Passive లో 'Let' తో మొదలవుతాయి." },
+        { q: "7. 'Who wrote this book?' Change to Passive Voice:", options: ["By whom was this book written?", "Who was this book written by?", "By who this book was written?", "Both 1 and 2"], correct: 3, exp: "'Who' changes to 'By whom' or ends with 'by'. | 'Who' తో మొదలయ్యే ప్రశ్నలు 'By whom' గా మారుతాయి." },
+        { q: "8. 'The cat killed the mouse.' Change to Passive Voice:", options: ["The mouse is killed by the cat.", "The mouse was killed by the cat.", "The mouse had been killed by the cat.", "The mouse was kill by the cat."], correct: 1, exp: "Past tense (V2) uses 'was'. | Killed (V2) కాబట్టి 'was killed' వస్తుంది." },
+        { q: "9. 'Somebody has stolen my pen.' Change to Passive Voice:", options: ["My pen is stolen.", "My pen has been stolen.", "My pen was stolen.", "My pen had been stolen."], correct: 1, exp: "Subject like 'Somebody' can be dropped in Passive. | 'Somebody' వంటి కర్తలను Passive లో వదిలేయవచ్చు." },
+        { q: "10. 'He was repairing the car.' Change to Passive Voice:", options: ["The car is being repaired by him.", "The car was being repaired by him.", "The car had been repaired by him.", "The car was repaired by him."], correct: 1, exp: "Past continuous takes 'was being + V3'. | Past Continuous లో 'was being' వాడాలి." },
+        { q: "11. 'Rice is grown by them.' (Identify the Voice)", options: ["Active Voice", "Passive Voice", "Direct Voice", "None"], correct: 1, exp: "The sentence uses 'be form (is) + V3', so it is Passive. | 'is + V3' ఉంది కాబట్టి ఇది Passive Voice." },
+        { q: "12. 'Did she help you?' Change to Passive Voice:", options: ["Were you helped by her?", "Was you helped by her?", "Did you helped by her?", "Are you helped by her."], correct: 0, exp: "Question in past (Did) starts with 'Was/Were' in Passive. | 'Did' తో మొదలయ్యే ప్రశ్నలు 'Was/Were' తో మొదలవుతాయి." },
+        { q: "13. 'We must help the poor.' Change to Passive Voice:", options: ["The poor must helped by us.", "The poor must be helped by us.", "The poor should be helped by us.", "The poor must been helped by us."], correct: 1, exp: "Modals (must, can, should) take 'be + V3'. | Modals వచ్చినప్పుడు 'be' చేర్చాలి." },
+        { q: "14. 'She makes cakes.' Change to Passive Voice:", options: ["Cakes are made by her.", "Cakes is made by her.", "Cakes was made by her.", "Cakes were made by her."], correct: 0, exp: "Plural object (Cakes) takes 'are' in Simple Present passive. | కర్మ బహువచనం కాబట్టి 'are' వస్తుంది." },
+        { q: "15. 'They had won the match.' Change to Passive Voice:", options: ["The match has been won by them.", "The match had been won by them.", "The match was won by them.", "The match is won by them."], correct: 1, exp: "Past Perfect (had) takes 'had been'. | Past Perfect లో 'had been' వస్తుంది." },
+        { q: "16. 'People speak English all over the world.' Change to Passive Voice:", options: ["English is spoken all over the world.", "English was spoken all over the world.", "English is being spoken all over the world.", "English spoken by people."], correct: 0, exp: "Common subjects like 'People' are often omitted. | 'People' అని ప్రత్యేకంగా చెప్పనవసరం లేదు." },
+        { q: "17. 'Can you solve this sum?' Change to Passive Voice:", options: ["Can this sum solved by you?", "Can this sum be solved by you?", "Could this sum be solved by you?", "Can this sum been solved by you?"], correct: 1, exp: "Modal questions: Modal + Obj + be + V3. | Modal ప్రశ్నలలో 'be' వాడాలి." },
+        { q: "18. 'The teacher punished the boys.' Change to Passive Voice:", options: ["The boys was punished by the teacher.", "The boys were punished by the teacher.", "The boys are punished by the teacher.", "The boys had been punished by the teacher."], correct: 1, exp: "Plural object (boys) in past takes 'were'. | బహువచనానికి 'were' వాడాలి." },
+        { q: "19. 'Please help me.' Change to Passive Voice:", options: ["You are requested to help me.", "Let me be helped.", "You should help me.", "None"], correct: 0, exp: "'Please' changes to 'You are requested to'. | 'Please' ఉన్నప్పుడు 'You are requested to' అని మారుతుంది." },
+        { q: "20. 'I know her.' Change to Passive Voice:", options: ["She is known by me.", "She is known to me.", "She was known to me.", "She is know to me."], correct: 1, exp: "With the verb 'know', we use 'to' instead of 'by'. | 'Know' క్రియ వచ్చినప్పుడు 'by' బదులు 'to' వాడాలి." },
+        { q: "21. 'They are building a house.' Change to Passive Voice:", options: ["A house is being built by them.", "A house was being built by them.", "A house is building by them.", "A house has been built by them."], correct: 0, exp: "Present continuous uses 'is being'. | Present Continuous లో 'is being' వస్తుంది." },
+        { q: "22. 'Post this letter.' Change to Passive Voice:", options: ["Let this letter be posted.", "Let this letter posted.", "This letter should be posted.", "Both 1 and 3"], correct: 3, exp: "Imperatives can use 'Let' or 'should be'. | ఆజ్ఞాపక వాక్యాలకు 'Let' లేదా 'should be' వాడవచ్చు." },
+        { q: "23. 'Honey tastes sweet.' (Statice verb) Change to Passive Voice:", options: ["Honey is sweet when it is tasted.", "Honey is tasted sweet.", "Honey was sweet when tasted.", "Honey is sweet by taste."], correct: 0, exp: "Special structure for verbs of perception. | ఇంద్రియాలకు సంబంధించిన క్రియలకు ఈ ప్రత్యేక నిర్మాణం ఉంటుంది." },
+        { q: "24. 'She has not written the poem.' Change to Passive Voice:", options: ["The poem is not written by her.", "The poem has not been written by her.", "The poem had not been written by her.", "The poem was not written by her."], correct: 1, exp: "Negative perfect: 'has not been'. | నిరాకరణ వాక్యాలలో 'not' ని 'been' ముందు ఉంచాలి." },
+        { q: "25. 'Everyone loves him.' Change to Passive Voice:", options: ["He is loved by everyone.", "He was loved by everyone.", "He is being loved by everyone.", "He loves everyone."], correct: 0, exp: "Simple present passive. | Simple Present లో 'is loved' వస్తుంది." },
+        { q: "26. 'Shut the window.' Change to Passive Voice:", options: ["The window is shut.", "Let the window be shut.", "The window be shut.", "None"], correct: 1, exp: "Let + object + be + V3. | 'Let' తో కూడిన నిర్మాణం." },
+        { q: "27. 'They were making noise.' Change to Passive Voice:", options: ["Noise is being made by them.", "Noise was being made by them.", "Noise were being made by them.", "Noise had been made by them."], correct: 1, exp: "Noise is uncountable (singular), so use 'was being'. | 'Noise' ఏకవచనంగా పరిగణించబడుతుంది కాబట్టి 'was being' వస్తుంది." },
+        { q: "28. 'Does he play tennis?' Change to Passive Voice:", options: ["Is tennis played by him?", "Was tennis played by him?", "Does tennis played by him?", "Is tennis play by him?"], correct: 0, exp: "Simple present question (Does) starts with 'Is/Am/Are'. | 'Does' ప్రశ్నలు 'Is/Am/Are' తో మొదలవుతాయి." },
+        { q: "29. 'The results surprised me.' Change to Passive Voice:", options: ["I am surprised by the results.", "I was surprised at the results.", "I were surprised by the results.", "I was surprised by the results."], correct: 1, exp: "With 'surprised', we often use 'at' or 'by'. | 'Surprised' వచ్చినప్పుడు 'at' వాడటం ఉత్తమం." },
+        { q: "30. 'Switch off the light.' Change to Passive Voice:", options: ["The light is switched off.", "Let the light be switched off.", "You are asked to switch off light.", "Both 2 and 3"], correct: 3, exp: "Imperative sentences. | ఆజ్ఞాపక వాక్యాలు." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Rule / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
